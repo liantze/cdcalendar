@@ -8,6 +8,8 @@
 % added v1.5: adds \kudafiller to fill empty days before the first
 % and last days of each month, like kalendar kuda
 \newif\if@kuda\@kudafalse
+% added v1.6: new A6 landscape option to fit menu stands
+\newif\if@aVImenu\@aVImenufalse
 
 \DeclareOption{small}{
   \@smallcaltrue
@@ -26,11 +28,18 @@
   \@prevnextfalse
 }
 
+% added v1.6: new A6 landscape option to fit menu stands
+\DeclareOption{a6menu}{
+  \@smallcalfalse
+  \@giantcalfalse
+  \@aVImenutrue
+}
+
 \DeclareOption{landscape}{
   \if@giantcal
     \@landscapecaltrue
   \else
-    \ClassWarning{cdcalenar}{Sorry, `landscape' option only supported with `giant' and `giantsolo'}
+    \ClassWarning{cdcalendar}{Sorry, `landscape' option only supported with `giant' and `giantsolo'}
   \fi
 }
 
@@ -58,6 +67,8 @@
 \RequirePackage[dvipsnames,svgnames]{xcolor}
 \newlength{\CalPageMargin}
 \newlength{\EventLineWidth}
+% added v1.6 to support a6menu customisations
+\newlength{\EventListIndent}
 
 % v1.3.4 Load babel and translator even earlier
 \if@babel
@@ -114,20 +125,44 @@
     }
   \else
     \setlength{\CalPageMargin}{0.5cm}
-    \geometry{paperheight=13.65cm,paperwidth=11.7cm,margin=\CalPageMargin}
+    % v1.6: a6menu option support
+    \if@aVImenu
+      \geometry{a6paper,landscape,margin=\CalPageMargin}
+      \setlength{\EventListIndent}{0.7\paperwidth}
+      \setlength{\EventLineWidth}{0.25\paperwidth}
+    \else
+      \geometry{paperheight=13.65cm,paperwidth=11.7cm,margin=\CalPageMargin}
+    \fi
     \RequirePackage{pgfpages}
-    \pgfpagesuselayout{2 on 1}[a4paper,landscape]
-    % v1.4.5 Fix border stroke for xelatex
-    \pgfpageslogicalpageoptions{1}{
+    % v1.6: a6menu option support
+    \if@aVImenu
+      \pgfpagesuselayout{4 on 1}[a4paper,landscape]
+      \pgfpageslogicalpageoptions{1}{
+        border code=\pgfsetlinewidth{0.4pt}\color{black}\pgfstroke
+      }
+      \pgfpageslogicalpageoptions{2}{
+        border code=\pgfsetlinewidth{0.4pt}\color{black}\pgfstroke
+      }
+      \pgfpageslogicalpageoptions{3}{
+        border code=\pgfsetlinewidth{0.4pt}\color{black}\pgfstroke
+      }
+      \pgfpageslogicalpageoptions{4}{
+        border code=\pgfsetlinewidth{0.4pt}\color{black}\pgfstroke
+      }
+    \else
+      % v1.4.5 Fix border stroke for xelatex
+      \pgfpagesuselayout{2 on 1}[a4paper,landscape]
+      \pgfpageslogicalpageoptions{1}{
         resized width=11.7cm,
         resized height=13.65cm,
         border code=\pgfsetlinewidth{0.4pt}\color{black}\pgfstroke
-    }
-    \pgfpageslogicalpageoptions{2}{
+      }
+      \pgfpageslogicalpageoptions{2}{
         resized width=11.7cm,
         resized height=13.65cm,
         border code=\pgfsetlinewidth{0.4pt}\color{black}\pgfstroke
-    }
+      }
+    \fi
   \fi
 \fi
 \if@landscapecal
@@ -537,11 +572,14 @@
       % v1.4.5: If in stealth mode, don't print the event name and date in list
       \nottoggle{stealth}{%
         \protected@xappto{\@eventlist}{%
-          \makebox[1.75em][c]{\protect\tikz%
+          \makebox[1.25em][l]{\protect\tikz%
             \protect\node[\event@markstyle,font=\fontsize{1em}{1em},%
             \ifdefempty{\event@marker}{inner sep=0.5ex}{inner sep=0pt},
             ]{\event@marker};}%
           \printeventname{##3\eventSep}\DTMdate{##2}\par%
+          % v1.6: for a6menu the event list is more likely to be line-wrapped
+          % so add a small vertical skip
+          \if@aVImenu\smallskip\fi
         }{}{}
       }{}
     }
@@ -565,11 +603,12 @@
       % v1.4.5: If in stealth mode, don't print the event name and date in list
       \nottoggle{stealth}{%
         \protected@xappto{\@eventlist}{%
-          \makebox[1.75em][c]{\protect\tikz%
+        % v1.6: adds a small vertical skip for a6menu
+          \makebox[1.25em][l]{\protect\tikz%
             \protect\node[\event@markstyle,font=\fontsize{1em}{1em},%
             \ifdefempty{\event@marker}{inner sep=0.5ex}{inner sep=0pt},%
             ]{\event@marker};}%
-          \printeventname{##4\eventSep}\DTMdate{##2}\,--\,\DTMusedate{tmp}\par}{}{}%
+          \printeventname{##4\eventSep}\DTMdate{##2}\,--\,\DTMusedate{tmp}\par\if@aVImenu\smallskip\fi}{}{}%
       }{}
     }
 %
@@ -583,10 +622,20 @@
     }
 }{%
   \end{tikzpicture}%
+  % v1.6: move the event list to top right beside the illustration for a6menu
+  \if@aVImenu
+    \begin{textblock*}{\EventLineWidth}(\EventListIndent,2\CalPageMargin)%
+  \fi
   \noindent\begin{minipage}{\EventLineWidth}\@eventStyle%
-  \setlength{\parskip}{0.5ex}%
-  \@eventlist%
+    \setlength{\parskip}{0.5ex}%
+    \setlength{\leftskip}{1.25em}%
+    \setlength{\parindent}{-\leftskip}
+    \@eventlist%
   \end{minipage}%
+   % v1.6: end the absolute-placed textblock for a6menu
+  \if@aVImenu
+    \end{textblock*}%
+  \fi
   % v1.4.5: if @prevnext true, then read in the prev/next .aux files to
   % mark events on prev/next thumbnail calendars
   \if@prevnext
