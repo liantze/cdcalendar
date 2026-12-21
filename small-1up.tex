@@ -1,0 +1,167 @@
+% \title{One-up small monthly calendars}
+%%% This particular version with "small,1up" options
+%%% generates small monthly calendars on individual pages,
+%%% to be placed 12-up on an A3 giant sheet -- please see
+%%% A3-12up.tex.
+%%%
+%%% Localisation possible with languages supported by
+%%% babel/translator/datetime2.
+\documentclass[11pt,british,small,1up]{cdcalendar}
+
+%%% Use the sundayweek option for weeks to start on Sundays.
+% \documentclass[12pt,british,sundayweek]{cdcalendar}
+
+%% If using pdfLaTeX %%%%%%%%%%
+\usepackage[T1]{fontenc}
+
+\usepackage[rm,scale=0.94]{roboto}
+\usepackage[notextcomp,notext]{stix2}
+%% End pdfLaTeX-related font settings %%%%%%%%
+
+
+% %% Compile with lualatex if using fontspec.
+% %% Avoid xelatex with this file, because it
+% %% doesn't fully support transparency.
+% \usepackage{fontspec}
+% \setmainfont{Gentium}
+% \setsansfont[BoldItalicFont=Fira Sans Italic,BoldFont=Fira Sans]{Fira Sans Light}
+% %% End xelatex-related font settings %%%%%%%%
+
+
+\usepackage{graphicx}
+\usepackage{fontawesome}
+\graphicspath{{img/}}
+\usepackage[fleqn]{amsmath}
+
+
+\tikzset{blue icon/.style={text=SkyBlue,font=\Large}}
+\tikzset{pink icon/.style={text=Pink,font=\large}}
+\tikzset{holiday/.style={rectangle,fill=orange!70}}
+
+\begin{document}
+% Not using a wallpaper but setting a semi-transparent background
+% to prepare this as 12-up monthly calendars placed on a giant A3 sheet
+\pagecolor{none}
+\AddToHook{shipout/background}{\tikz[remember picture,overlay]\fill[white,opacity=.7] (current page.north east) rectangle (current page.south west);}
+
+%%%%%%
+% Some settings for the monthly calendars
+%%%%%%
+% \captionStyle{font=\sffamily\itshape\tiny}
+\dayHeadingStyle{font=\sffamily,text=gray!90}
+\sundayColor{red!80!black}
+\monthTitleStyle{font={\fontsize{28pt}{28pt}\bfseries\sffamily}, text=RoyalBlue}
+\eventStyle{\scriptsize\sffamily}
+
+% You may find the gap between illustrations and events too narrow
+% Use this length to increase it
+\setlength{\illusSkip}{1em}
+
+
+%%%%%%
+% January
+%%%%%%
+\illustration
+[Happy TikZ animals! This is an optional description about the illustrations.]
+{0.95\linewidth}{tikzlings}
+
+\begin{monthCalendar}{2024}{01}
+
+%%% events must be given AFTER \begin{monthCalendar}
+%%% Currently you must give events on the same page
+%%% as the monthly calendar.
+
+%% This is an one-day event
+\event[mark style=holiday]{2024-01-01}{}{New Year's Day}
+%% This is a 5-day event
+\event[mark style=blue icon,marker=\faBriefcase]{2024-01-30}{5}{ACME Conference}
+%% you could also write \event{2024-01-06}{2024-02-03}{ACME Conference}
+
+\end{monthCalendar}
+
+\clearpage
+
+%%%%%%
+% Feb
+%%%%%%
+
+% Or you can put any stuff, really, with a caption if you want:
+\setlength{\mathindent}{0pt}
+\otherstuff[Fourier Transformation, one of the `math equations that changed the world'. \url{http://news.bitofnews.com/13-math-equations-that-changed-the-world/}]
+{\linewidth}
+{\huge\selectfont
+\[%
+  \hat{f}(\xi) = \int^{\infty}_{-\infty} f(x) e^{-2\pi ix\xi} \mathop{dx}
+\]}
+
+\begin{monthCalendar}{2024}{02}
+
+%% Repeat the event if it spans two months
+\event[mark style=blue icon,marker=\faBriefcase]{2024-01-30}{5}{ACME Conference}
+\event[mark style=pink icon,marker=\faBirthdayCake]{2024-02-07}{}{Someone's birthday}
+\event{2024-02-24}{}{Grant proposal deadline!!}
+
+\end{monthCalendar}
+
+\clearpage
+
+\illustration{\linewidth}{plasma01}
+\begin{monthCalendar}{2024}{03}
+\end{monthCalendar}
+
+\clearpage
+
+\illustration{\linewidth}{plasma02}
+\begin{monthCalendar}{2024}{04}
+\end{monthCalendar}
+
+\clearpage
+
+\illustration{\linewidth}{plasma03}
+\begin{monthCalendar}{2024}{05}
+\end{monthCalendar}
+
+\clearpage
+
+\illustration{\linewidth}{plasma04}
+\begin{monthCalendar}{2024}{06}
+\end{monthCalendar}
+
+\clearpage
+
+\illustration{\linewidth}{plasma01}
+\begin{monthCalendar}{2024}{07}
+\end{monthCalendar}
+
+\clearpage
+
+\illustration{\linewidth}{plasma02}
+\begin{monthCalendar}{2024}{08}
+\end{monthCalendar}
+
+\clearpage
+
+\illustration{\linewidth}{plasma03}
+\begin{monthCalendar}{2024}{09}
+\end{monthCalendar}
+
+\clearpage
+
+\illustration{\linewidth}{plasma04}
+\begin{monthCalendar}{2024}{10}
+\end{monthCalendar}
+
+\clearpage
+
+\illustration{\linewidth}{plasma01}
+\begin{monthCalendar}{2024}{11}
+\end{monthCalendar}
+
+\clearpage
+
+\illustration{\linewidth}{plasma02}
+\begin{monthCalendar}{2024}{12}
+\end{monthCalendar}
+
+
+\end{document}

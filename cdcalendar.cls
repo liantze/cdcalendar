@@ -10,6 +10,8 @@
 \newif\if@kuda\@kudafalse
 % added v1.6: new A6 landscape option to fit menu stands
 \newif\if@aVImenu\@aVImenufalse
+% added v1.6: new 1up option for CD or small size 12-on-1
+\newif\if@oneup\@oneupfalse
 
 \DeclareOption{small}{
   \@smallcaltrue
@@ -33,6 +35,11 @@
   \@smallcalfalse
   \@giantcalfalse
   \@aVImenutrue
+}
+
+% added v1.6: new 1up option for 12-on-1 CD or small size
+\DeclareOption{1up}{
+  \@oneuptrue
 }
 
 \DeclareOption{landscape}{
@@ -101,28 +108,31 @@
   \if@smallcal
     \setlength{\CalPageMargin}{0.3cm}
     \geometry{paperheight=9.5cm,paperwidth=9cm,margin=\CalPageMargin}
-    \pgfpagesuselayout{4 on 1}[a4paper]
-    % v1.4.5 Fix border stroke for xelatex
-    \pgfpageslogicalpageoptions{1}{
-        resized width=9cm,
-        resized height=9.5cm,
-        border code=\pgfsetlinewidth{0.4pt}\color{black}\pgfstroke
-    }
-    \pgfpageslogicalpageoptions{2}{
-        resized width=9cm,
-        resized height=9.5cm,
-        border code=\pgfsetlinewidth{0.4pt}\color{black}\pgfstroke
-    }
-    \pgfpageslogicalpageoptions{3}{
-        resized width=9cm,
-        resized height=9.5cm,
-        border code=\pgfsetlinewidth{0.4pt}\color{black}\pgfstroke
-    }
-    \pgfpageslogicalpageoptions{4}{
-        resized width=9cm,
-        resized height=9.5cm,
-        border code=\pgfsetlinewidth{0.4pt}\color{black}\pgfstroke
-    }
+    \if@oneup
+    \else
+      \pgfpagesuselayout{4 on 1}[a4paper]
+      % v1.4.5 Fix border stroke for xelatex
+      \pgfpageslogicalpageoptions{1}{
+          resized width=9cm,
+          resized height=9.5cm,
+          border code=\pgfsetlinewidth{0.4pt}\color{black}\pgfstroke
+      }
+      \pgfpageslogicalpageoptions{2}{
+          resized width=9cm,
+          resized height=9.5cm,
+          border code=\pgfsetlinewidth{0.4pt}\color{black}\pgfstroke
+      }
+      \pgfpageslogicalpageoptions{3}{
+          resized width=9cm,
+          resized height=9.5cm,
+          border code=\pgfsetlinewidth{0.4pt}\color{black}\pgfstroke
+      }
+      \pgfpageslogicalpageoptions{4}{
+          resized width=9cm,
+          resized height=9.5cm,
+          border code=\pgfsetlinewidth{0.4pt}\color{black}\pgfstroke
+      }
+    \fi
   \else
     \setlength{\CalPageMargin}{0.5cm}
     % v1.6: a6menu option support
@@ -134,34 +144,38 @@
       \geometry{paperheight=13.65cm,paperwidth=11.7cm,margin=\CalPageMargin}
     \fi
     \RequirePackage{pgfpages}
-    % v1.6: a6menu option support
-    \if@aVImenu
-      \pgfpagesuselayout{4 on 1}[a4paper,landscape]
-      \pgfpageslogicalpageoptions{1}{
-        border code=\pgfsetlinewidth{0.4pt}\color{black}\pgfstroke
-      }
-      \pgfpageslogicalpageoptions{2}{
-        border code=\pgfsetlinewidth{0.4pt}\color{black}\pgfstroke
-      }
-      \pgfpageslogicalpageoptions{3}{
-        border code=\pgfsetlinewidth{0.4pt}\color{black}\pgfstroke
-      }
-      \pgfpageslogicalpageoptions{4}{
-        border code=\pgfsetlinewidth{0.4pt}\color{black}\pgfstroke
-      }
+    % v1.6: Don't apply pgfpageslayout if 1up option is used
+    \if@oneup
     \else
-      % v1.4.5 Fix border stroke for xelatex
-      \pgfpagesuselayout{2 on 1}[a4paper,landscape]
-      \pgfpageslogicalpageoptions{1}{
-        resized width=11.7cm,
-        resized height=13.65cm,
-        border code=\pgfsetlinewidth{0.4pt}\color{black}\pgfstroke
-      }
-      \pgfpageslogicalpageoptions{2}{
-        resized width=11.7cm,
-        resized height=13.65cm,
-        border code=\pgfsetlinewidth{0.4pt}\color{black}\pgfstroke
-      }
+      % v1.6: a6menu option support
+      \if@aVImenu
+        \pgfpagesuselayout{4 on 1}[a4paper,landscape]
+        \pgfpageslogicalpageoptions{1}{
+          border code=\pgfsetlinewidth{0.4pt}\color{black}\pgfstroke
+        }
+        \pgfpageslogicalpageoptions{2}{
+          border code=\pgfsetlinewidth{0.4pt}\color{black}\pgfstroke
+        }
+        \pgfpageslogicalpageoptions{3}{
+          border code=\pgfsetlinewidth{0.4pt}\color{black}\pgfstroke
+        }
+        \pgfpageslogicalpageoptions{4}{
+          border code=\pgfsetlinewidth{0.4pt}\color{black}\pgfstroke
+        }
+      \else
+        % v1.4.5 Fix border stroke for xelatex
+        \pgfpagesuselayout{2 on 1}[a4paper,landscape]
+        \pgfpageslogicalpageoptions{1}{
+          resized width=11.7cm,
+          resized height=13.65cm,
+          border code=\pgfsetlinewidth{0.4pt}\color{black}\pgfstroke
+        }
+        \pgfpageslogicalpageoptions{2}{
+          resized width=11.7cm,
+          resized height=13.65cm,
+          border code=\pgfsetlinewidth{0.4pt}\color{black}\pgfstroke
+        }
+      \fi
     \fi
   \fi
 \fi

@@ -1,0 +1,32 @@
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{wallpaper}
+\usepackage{pdfpages}
+\graphicspath{{img/}}
+\usepackage[a3paper,landscape]{geometry}
+\usepackage{tikz}
+
+\begin{document}
+% You can use any background image you like,
+% or any background material you like, with
+% \AddToHook{shipout/background}{...}
+\CenterWallPaper{1.25}{pexels-1083895}
+% OR just set a background page colour
+% \pagecolor{black}
+
+% And you can configure the \includepdf options as necessary
+\IfFileExists{small-1up.pdf}{%
+  \includepdf[
+    pages=-,nup=4x3,noautoscale,scale=0.8,delta=2cm 1cm,
+    pagecommand={\tikz[remember picture,overlay]
+        \node[text=white, anchor=south west] at (current page.south west)
+        {Photo by Roon Z from Pexels \texttt{https://www.pexels.com/photo/shallow-focus-photo-of-red-flowers-1083895/}};
+  }]{small-1up.pdf}
+}{%
+    \colorbox{white}{\Huge\bfseries\color{red}Please make sure you have compiled and generated small-1up.pdf or the necessary 1-up calendars first!}
+}
+
+
+
+\end{document}
