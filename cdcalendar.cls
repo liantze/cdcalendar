@@ -1,4 +1,4 @@
-\ProvidesClass{cdcalendar}[2025/09/08 CD Calendar 1.5.1 by LianTze LIM (liantze@gmail.com)]
+\ProvidesClass{cdcalendar}[2026/12/21 CD Calendar 1.6 by LianTze LIM (liantze@gmail.com)]
 
 
 \newif\if@smallcal\@smallcalfalse

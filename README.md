@@ -1,6 +1,11 @@
 # Customisable multilingual calendars with LaTeX
 
-The calendars are printed 4-up to fit 3.5" floppy disk jewel cases, or 2-up to fit CD jewel cases, or a fullsize A4 (portrait or landscape) version for wall calendars.
+The calendars can be printed 
+- 2-up to fit CD jewel cases (default)
+- 4-up to fit 3" floppy disk jewel cases (`small`)
+- 4-up to fit A6 paper for flip-menu stands (`a6menu`)
+- 1-up versions of above (add `1up` option) to be laid out on an A3 sheet with pdfpages
+- full-blown "giant" version that prints on full page A4 (`giant`, `giantsolo` with optional `landscape`)
 
 Colours, illustrations, fonts etc are customisable. The calendars can be marked with events with date ranges. See [this blog post](https://www.overleaf.com/blog/217-a-multilingual-customisable-cd-slash-floppy-disk-jewel-case-calendar-with-latex) for more information. [Templates are available on Overleaf.](https://www.overleaf.com/latex/templates/desktop-calendar-with-events/htkctjjgmxjx)
 
@@ -8,6 +13,10 @@ Colours, illustrations, fonts etc are customisable. The calendars can be marked 
 - (default, no class option): fits CD cases (11.7cm x 13.65cm)
 - `small`: like a floppy disk, 9cm x 7.5cm
 <img src="img/actual.jpg" width="400px" />
+- `a6menu`: A6 landscape paper, convenience option to fit A6-sized menu flip stands.
+<img src="img/A6menu.jpg" width="400px" alt="'a6menu' calendar format" />
+- `1up`: Add this option to each layout option above to generate single-paged monthly calendars. You can then lay out the PDF on a larger A3 sheet using the `pdfpages` package.
+<img src="img/A3-12up.jpg" width="400px" alt="'small,1up' calendar laid out on A3 sheet" />
 - `giant`: A4 paper, portrait
 <img src="img/calendar2024.png" width="400px" alt="'Giant' calendar format" />
 - `giant,landscape`: A4 paper, landscape
@@ -129,3 +138,10 @@ There are a few other settings you can set as well. These can be re-issued at an
 ## Multiple calendar systems
 
 `zh-CDcase-nongli.tex` demonstrates how another calendar system, e.g. the Chinese nongli calendar, can be incorporated. The mapping between the Chinese nongli calendar and the Gregorian calendar was downloaded from [here](https://github.com/infinet/lunar-calendar/blob/master/chinese_lunar_prev_year_next_year.ics) and then converted to a `.csv` file with [this tool](https://www.indigoblue.eu/ics2csv/).
+
+## Maintainers
+LianTze Lim (liantze@gmail.com)
+
+## License
+CC-BY 4.0
+
